@@ -60,16 +60,11 @@ Constraints:
 class Solution {
 public:
     vector<int> shuffle(vector<int>& nums, int n) {
-        vector<int> v(n);
-        for(int i=0; i<=n-1; i++){
-            v[i] = nums[n+i];
-        }
-
-        nums.erase(nums.begin()+n, nums.end());
-        
+        vector<int> ans;
         for(int i=0; i<n; i++){
-            nums.insert(nums.begin()+ 2*i+1, v[i]);
+            ans.push_back(nums[i]);
+            ans.push_back(nums[n+i]);
         }
-        return nums;
+        return ans;
     }
 };
