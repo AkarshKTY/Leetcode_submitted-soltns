@@ -51,37 +51,29 @@ Constraints:
 class Solution {
 public:
     string convert(string s, int numRows) {
-
-        if(numRows == 1 || numRows >= s.size())
-            return s;
-
         string ans;
         vector<vector<char>> v(numRows);
+        int count = -1;
 
-        int count = 0;
+        if(numRows == 1 || numRows >= s.size()) return s;
 
-        while(count < s.size()) {
-
-            // Going DOWN
-            for(int i = 0; i < numRows && count < s.size(); i++) {
-                v[i].push_back(s[count]);
+        while(count + 1 < s.size()){
+            for(int i = 0; i < numRows && count + 1 < s.size(); i++) {
+                v[i].push_back(s[count + 1]);
                 count++;
             }
-
-            // Going UP
-            for(int i = numRows - 2; i > 0 && count < s.size(); i--) {
-                v[i].push_back(s[count]);
+            for(int i = numRows - 2 ; i > 0 && count + 1 < s.size(); i--){
+                v[i].push_back(s[count + 1]);
                 count++;
             }
         }
 
-        // Read row-wise
-        for(auto x : v) {
-            for(char c : x) {
+        for(auto x : v){
+            for(char c : x){
                 ans += c;
             }
         }
-
         return ans;
+        
     }
 };
