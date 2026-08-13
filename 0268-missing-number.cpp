@@ -66,12 +66,14 @@ class Solution {
 public:
     int missingNumber(vector<int>& nums) {
         // 0 to n =n+1 elements
-        int n = nums.size() + 1; // range : [0,n]
-        int count = 0;
-        for(int i=0; i<=n; i++) {
-            if(find(nums.begin(), nums.end(), i) != nums.end()) continue;
-            return i;
+        int n = nums.size(); // range : [0,n]
+        int zor1 = n;
+        for(int i=0; i<n; i++) {
+            // if(find(nums.begin(), nums.end(), i) != nums.end()) continue;
+            // return i;
+            zor1 ^= i; 
+            zor1 ^= nums[i];
         }
-        return -1;
+        return zor1;
     }
 };
