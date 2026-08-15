@@ -85,24 +85,22 @@ Constraints:
 class Solution {
 public:
     double minPrice(vector<int>& prices, vector<int>& discounts) {
-        sort(prices.begin(), prices.end());
-        sort(discounts.begin(), discounts.end());
+        sort(prices.rbegin(), prices.rend());
+        sort(discounts.rbegin(), discounts.rend());
 
         int n=prices.size();
         int m=discounts.size();
 
         double ans=0;
 
-        while(n>0){
-                if(m>0){
-                    ans+=(prices[n-1] * (100 - discounts[m-1])) / 100.0;
-                    m--;
-                    }
-                else {
-                    ans+=prices[n-1];
-                }
-                n--;
+        int i = 0;
+        int j = 0;
+        while(i<n && j<m){
+           ans+= (double)( prices[i] * (double)(100-discounts[j]) / 100);
+           i++;
+           j++;
         }
+        while(i<n) ans += prices[i++];
         return ans;
     }
 };
