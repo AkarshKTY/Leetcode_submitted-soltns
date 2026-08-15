@@ -32,13 +32,23 @@ Constraints:
 class Solution {
 public:
     int singleNumber(vector<int>& nums) {
-       unordered_map<int, int> m;
-       for(auto x : nums) {
-        m[x]++;
-       }
-       for(auto x : m) {
-        if(x.second == 1) return x.first;
-       }
-       return -1;
+        int n=nums.size();
+        vector<int>bits_freq(32,0);
+        for(int i=0;i<n;i++){
+            int no=nums[i];
+            for(int j=0;j<=31;j++){
+                if(no&(1<<j)){
+                    bits_freq[j]++;
+                }
+            }
+        }
+        int result=0;
+        for(int i=0;i<=31;i++){
+            if(bits_freq[i]%3){
+                result=result|(1<<i);
+            }
+        }
+        
+        return result;
     }
 };
