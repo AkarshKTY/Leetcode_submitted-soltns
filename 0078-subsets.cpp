@@ -33,17 +33,17 @@ Constraints:
 class Solution {
 public:
     vector<vector<int>> subsets(vector<int>& nums) {
-        vector<vector<int>> ans;
-        int n = nums.size();
+        vector<vector<int>> ans = {{}};
 
-        for(int mask=0; mask<(1<<n); mask++){
-            vector<int> subset;
-            // mask will be subset ye manlo(ye binary me hoga), every index of set bit of every mask, will be the index which we have to take into the current subset/mask whgich we will push into the final ans 
-            for(int i=0; i<n; i++) {
-                if(mask&(1<<i)) subset.push_back(nums[i]);
+        for(int x : nums) {
+            int size = ans.size();
+
+            for(int i = 0; i < size; i++) {
+                ans.push_back(ans[i]);
+                ans.back().push_back(x);
             }
-            ans.push_back(subset);
         }
+
         return ans;
     }
 };
