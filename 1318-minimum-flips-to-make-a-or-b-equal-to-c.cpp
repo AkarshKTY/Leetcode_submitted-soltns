@@ -61,17 +61,19 @@ class Solution {
 public:
     int minFlips(int a, int b, int c) {
         int flips = 0;
-        for(int i=0; i<32; i++){
-            if(((c & (1<<i)) == 0)) {
-                if((a & (1<<i))) {a ^= (1<<i); flips++;}
-                if((b & (1<<i))) {b ^= (1<<i); flips++;} 
+        while(a||b||c){
+            int x1=a&1;
+            int x2=b&1;
+            int x3=c&1;
+            if((x1|x2)!=x3) {
+                if(x1 & x2) flips+=2;
+                else flips+=1;
             }
-            if((c & (1<<i))) {
-                if((a & (1<<i)) == 0 && (b & (1<<i)) == 0) {a ^= (1<<i); flips++;} 
-            }
+            a>>=1;
+            b>>=1;
+            c>>=1;
         }
         return flips;
-        
     }
 };
 // c_bit =1 1,0 0,1
