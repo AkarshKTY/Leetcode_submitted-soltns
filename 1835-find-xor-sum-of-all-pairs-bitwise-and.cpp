@@ -41,16 +41,19 @@ Constraints:
 class Solution {
 public:
     int getXORSum(vector<int>& arr1, vector<int>& arr2) {
-        vector<int> and_result;
-        for(auto x:arr1){
-            for(auto y:arr2){
-                and_result.push_back(x&y);
-            }
-        }
-        long long ans = 0;
-        for(auto x:and_result){
-            ans^=x;
-        }
+       int zor1 = 0;
+       int zor2 = 0;
+       for(auto x:arr1){
+        zor1 ^= x;
+       }
+       for(auto y:arr2){
+        zor2 ^= y;
+       }
+       int ans = zor1 & zor2;
         return ans;
     }
 };
+// 1&6,^ 1&5,^ 2&6,^ 2&5,^ 3&6,^ 3&5
+// 1&(6^5),^ 2&(6^5),^ 3&(6^5);
+// (6^5)&(1^2), ^3&(6^5)
+// (6^5)&(1^2^3)
