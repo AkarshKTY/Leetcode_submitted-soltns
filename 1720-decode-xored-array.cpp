@@ -43,14 +43,8 @@ public:
         int n=encoded.size();
         vector<int> arr(n+1,0);
         arr[0] = first;
-        
         for(int i=0; i<n; i++){
-            int x2 = encoded[i];
-            for(long long j=0; j<32 && first||x2; j++){
-                if((first & 1) ^ (x2 & 1)) arr[i+1]^=(1<<j); 
-                first>>=1;
-                x2>>=1;
-            }
+            arr[i+1] = first ^ encoded[i];
             first = arr[i+1];
         }
         return arr;
