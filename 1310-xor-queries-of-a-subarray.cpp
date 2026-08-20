@@ -49,14 +49,18 @@ class Solution {
 public:
     vector<int> xorQueries(vector<int>& arr, vector<vector<int>>& queries) {
         vector<int> ans;
+        vector<int> prefix(1,0);
         int n = queries.size();
+        int no = 0;
+        for(auto x:arr){
+            no ^= x;
+            prefix.push_back(no);
+        }
+
         for(int i=0; i<n; i++){
             int left = queries[i][0];
             int right = queries[i][1];
-            int zor = 0;
-            for(int j=left; j<=right; j++){
-                 zor ^= arr[j];
-            }
+            int zor = prefix[left] ^ prefix[right+1];
             ans.push_back(zor);
         }
         return ans;
