@@ -41,10 +41,10 @@ public:
       
     // }
 
-    void dfs(int row, int col, vector<vector<int>> &grid, int &visited){
-        visited[row][col] = true;
-
+    void dfs(int row, int col, int m, int n, vector<vector<int>> &grid, vector<vector<bool>> &visited, int &count){
         if(row<0 || row>=m || col<0 || col>=n) return;
+        
+        visited[row][col] = true;
 
         if(!grid[row][col]) return;
 
@@ -53,21 +53,21 @@ public:
         }
         count+=1;
 
-        dfs(row-1,col,adj,visited) ;
-        dfs(row+1,col,adj,visited);
-        dfs(row,col+1,adj,visited);
-        dfs(row,col-1,adj,visited);
+        dfs(row-1,col,m,n,grid,visited,count);
+        dfs(row+1,col,m,n,grid,visited,count);
+        dfs(row,col+1,m,n,grid,visited,count);
+        dfs(row,col-1,m,n,grid,visited,count);
     }
     int maxAreaOfIsland(vector<vector<int>>& grid) {
         int m = grid.size();
         int n = grid[0].size();
-        vector<vector<int>> visited(m, vector<bool>(n, false));
+        vector<vector<bool>> visited(m, vector<bool>(n, false));
         int max_area = 0;
         int count = 0;
 
         for(int i=0; i<m; i++){
             for(int j=0; j<n; j++){
-                if(grid[i][j] && !visited[i][j]) dfs(i, j, grid, visited, count);
+                if(grid[i][j] && visited[i][j]==false) dfs(i, j, m, n, grid, visited, count);
                 if(max_area < count) max_area = count;
                 count = 0;
             }
